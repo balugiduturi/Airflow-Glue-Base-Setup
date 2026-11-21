@@ -114,7 +114,7 @@ with DAG(
     dag_id="ecommerce_lakehouse_athena_dag",
     default_args=default_args,
     description="End-to-end Lakehouse pipeline: PySpark ETL -> Glue Crawler -> Glue Catalog -> Athena SQL",
-    schedule_interval=None,  # Trigger on-demand
+    schedule=None,  # Trigger on-demand
     start_date=datetime(2024, 1, 1),
     catchup=False,
     max_active_runs=1,
@@ -153,7 +153,7 @@ with DAG(
     wait_for_crawler = GlueCrawlerSensor(
         task_id="wait_for_glue_crawler",
         crawler_name=GLUE_CRAWLER_NAME,
-        poll_interval=15,
+        poke_interval=15,
         timeout=600,
     )
 

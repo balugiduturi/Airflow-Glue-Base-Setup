@@ -92,7 +92,7 @@ with DAG(
     dag_id="sample_glue_pipeline_dag",
     default_args=default_args,
     description="Production-grade pipeline orchestrating AWS Glue PySpark ETL on Amazon S3",
-    schedule_interval="@daily",
+    schedule="@daily",
     start_date=datetime(2024, 1, 1),
     catchup=False,
     max_active_runs=1,

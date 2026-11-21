@@ -1,6 +1,6 @@
 # AWS Data Engineering Local Development Platform Boilerplate
 
-A production-grade, local development boilerplate repository for AWS Data Engineering practice featuring **Apache Airflow 2.9**, **AWS Glue 4.0 (PySpark 3.3 / Delta Lake)**, **AWS Glue Data Catalog**, **Glue Crawlers**, and **Amazon Athena**.
+A production-grade, local development boilerplate repository for AWS Data Engineering practice featuring **Apache Airflow 3.0**, **AWS Glue 4.0 (PySpark 3.3 / Delta Lake)**, **AWS Glue Data Catalog**, **Glue Crawlers**, and **Amazon Athena**.
 
 This environment allows you to develop, test, and orchestrate serverless AWS PySpark ETL pipelines locally on Docker, integrating directly with your AWS cloud data lake.
 
@@ -11,15 +11,17 @@ This environment allows you to develop, test, and orchestrate serverless AWS PyS
 ```mermaid
 flowchart TD
     subgraph Host ["Developer Machine (Docker Stack)"]
-        subgraph AirflowStack ["Apache Airflow 2.9.0 (LocalExecutor)"]
+        subgraph AirflowStack ["Apache Airflow 3.0.0 (LocalExecutor)"]
             PG[(PostgreSQL 15)]
-            Web["airflow-webserver :8080"]
+            Api["airflow-apiserver :8080"]
             Sched["airflow-scheduler"]
+            DagProc["airflow-dag-processor"]
             Trig["airflow-triggerer"]
             Init["airflow-init"]
             Init --> PG
-            Web --> PG
+            Api --> PG
             Sched --> PG
+            DagProc --> PG
             Trig --> PG
         end
 
@@ -72,7 +74,7 @@ Airflow-Glue-base-setup/
 ├── README.md                        # Documentation & setup guide
 ├── docker/
 │   ├── airflow/
-│   │   ├── Dockerfile               # Extended Airflow 2.9 image with AWS providers
+│   │   ├── Dockerfile               # Extended Airflow 3.0 image with AWS providers
 │   │   └── requirements.txt         # Airflow Python dependencies
 │   └── glue/
 │       ├── Dockerfile               # Extended AWS Glue 4.0 image with Delta Lake & Chispa
@@ -406,7 +408,7 @@ To completely reset the environment and wipe all persistent database volumes:
 
 | Service | Host Port | Internal Container Port | Description |
 | :--- | :--- | :--- | :--- |
-| **Airflow Web UI** | `8080` | `8080` | Airflow Webserver Dashboard |
+| **Airflow UI / API** | `8080` | `8080` | Airflow 3.0 API Server & Modern UI Dashboard |
 | **Glue Jupyter** | `8888` | `8888` | Interactive JupyterLab environment |
 | **Spark UI** | `4040` | `4040` | Live PySpark application diagnostics (active during execution) |
 | **Spark History Server** | `18080` | `18080` | Spark UI for all completed jobs & historical execution DAGs |
